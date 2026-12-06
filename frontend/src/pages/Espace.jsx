@@ -1,0 +1,46 @@
+import { useEffect, useState } from 'react'
+import { useAuth } from 'react-oidc-context'
+import api, { messageErreur } from '../api.js'
+import ValidationComptes from '../components/ValidationComptes.jsx'
+
+const LIBELLES = {
+  CLIENT: 'Client',
+  AMBULANCIER: 'Ambulancier',
+  GESTIONNAIRE_CLINIQUE: 'Gestionnaire de clinique',
+  ADMIN: 'Administrateur',
+}
+
+// Page temporaire : chaque rôle aura ensuite son propre tableau de bord
+export default function Espace() {
+  const auth = useAuth()
+  const [profil, setProfil] = useState(null)
+  const [erreur, setErreur] = useState('')
+
+  useEffect(() => {
+    api.get('/users/me')
+      .then(({ data }) => setProfil(data))
+      .catch((err) => setErreur(messageErreur(err)))
+  }, [])
+
+  return (
+    <div className="page-centre">
+      <div className="carte large">
+        <div className="entete">
+          <h1 className="logo">AmbuGo</h1>
+          <button className="petit" onClick={() => auth.signoutRedirect()}>Se déconnecter</button>
+        </div>
+
+        {erreur && <div className="erreur">{erreur}</div>}
+        {!profil && !erreur && <p className="sous-titre">Chargement du profil…</p>}
+
+        {profil && (
+          <>
+            <p>Bonjour <b>{profil.prenom} {profil.nom}</b></p>
+            <p className="sous-titre">{LIBELLES[profil.role]} · {profil.email}</p>
+            {profil.role === 'ADMIN' && <ValidationComptes />}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
