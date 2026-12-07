@@ -8,4 +8,8 @@ import java.util.Optional;
 public interface AmbulanceRepository extends JpaRepository<Ambulance, Long> {
 
     Optional<Ambulance> findByAmbulancierId(String ambulancierId);
+
+    boolean existsByAmbulancierId(String ambulancierId);
+
+    boolean existsByImmatriculation(String immatriculation);
 }

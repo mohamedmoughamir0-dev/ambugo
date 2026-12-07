@@ -104,3 +104,126 @@ a.retour { color: var(--vert); font-weight: 600; text-decoration: none; font-siz
 .statut-EN_COURS { background: #eef2ff; color: #4338ca; }
 .statut-TERMINEE { background: #ecfdf3; color: var(--vert-fonce); }
 .statut-ANNULEE { background: #f3f4f6; color: var(--gris); }
+
+/* ==========================================================================
+   Design des maquettes (docs/maquettes, brief section 5)
+   Écrans mobiles client / ambulancier : colonne de 480 px max, centrée.
+   Tout est préfixé par .ecran pour ne pas toucher aux anciennes pages.
+   ========================================================================== */
+:root {
+  --fond: #F4F6F8;
+  --texte: #14171C;
+  --texte-secondaire: #3A4250;
+  --texte-discret: #5B6472;
+  --bordure: #E1E5EA;
+  --bordure-champ: #C9D1DA;
+  --fond-neutre: #EEF1F4;
+  --primaire: #1F5FD6;
+  --primaire-fonce: #174AA8;
+  --primaire-clair: #E8EFFC;
+  --succes: #1E7F4F;
+  --succes-fond: #E6F0EA;
+  --succes-texte: #22603F;
+  --attention-fond: #FBF1D6;
+  --attention-texte: #7A5300;
+  --etoiles: #B7791F;
+  --violet-fond: #EFEDFF;
+  --violet-texte: #4B3BA8;
+  --urgence-fond: #FDE8E8;
+  --urgence-texte: #A11B1B;
+  --sombre: #14171C;
+  --sombre-sous-titre: #C3C9D2;
+}
+
+.ecran {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.ecran a { color: var(--primaire); }
+.ecran a:hover { color: var(--primaire-fonce); }
+
+/* remise à zéro des styles globaux des anciennes pages (boutons verts, labels, champs) */
+.ecran button { margin: 0; padding: 0; border: none; border-radius: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.ecran button:hover { background: none; }
+.ecran label { margin: 0; }
+
+/* En-tête */
+.ecran .entete-ecran { padding: 16px 20px 14px; display: flex; gap: 12px; align-items: flex-start; }
+.ecran .entete-ecran > div:first-child { flex: 1; }
+.ecran .entete-ecran h1 { margin: 2px 0 0; font-size: 20px; font-weight: 700; }
+.ecran .entete-ecran .sous-titre-ecran { font-size: 13px; color: var(--texte-discret); }
+.ecran .entete-ecran.sombre { background: var(--sombre); color: #FFFFFF; }
+.ecran .entete-ecran.sombre .sous-titre-ecran { color: var(--sombre-sous-titre); }
+.ecran .entete-ecran.bleu { background: var(--primaire); color: #FFFFFF; }
+.ecran .entete-ecran.bleu h1 { font-size: 22px; }
+.ecran .entete-ecran.bleu .sous-titre-ecran { color: #DCE7FB; }
+.ecran .entete-ecran.clair { background: #FFFFFF; border-bottom: 1px solid var(--bordure); }
+.ecran .entete-ecran .lien-entete { font-size: 13px; color: inherit; opacity: 0.8; text-decoration: none; white-space: nowrap; }
+.ecran .entete-ecran .lien-entete:hover { color: inherit; opacity: 1; }
+.ecran .retour-ecran { color: inherit; text-decoration: none; font-size: 20px; line-height: 1; }
+.ecran .retour-ecran:hover { color: inherit; }
+
+/* Contenu */
+.ecran .contenu-ecran { flex: 1; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; }
+.ecran .bloc { background: #FFFFFF; border: 1px solid var(--bordure); border-radius: 12px; padding: 14px; }
+.ecran .bloc.choisi { border: 2px solid var(--primaire); padding: 13px; }
+.ecran .bloc-titre { font-size: 17px; font-weight: 700; margin: 0; }
+.ecran .texte-secondaire { font-size: 13px; color: var(--texte-secondaire); line-height: 1.45; }
+.ecran .texte-discret { font-size: 13px; color: var(--texte-discret); }
+.ecran .ligne-info { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.ecran .ligne-info + .ligne-info { margin-top: 8px; }
+.ecran .ligne-info > span:first-child { color: var(--texte-discret); }
+.ecran .ligne-info > span:last-child { font-weight: 600; text-align: right; }
+
+/* Champs */
+.ecran .champ { display: flex; flex-direction: column; }
+.ecran .champ > label, .ecran .champ > .libelle { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.ecran input, .ecran textarea {
+  width: 100%; font: inherit; font-size: 14px; padding: 10px 12px;
+  border-radius: 8px; border: 1px solid var(--bordure-champ); background: #FFFFFF; color: var(--texte);
+}
+.ecran input:focus, .ecran textarea:focus { outline: 2px solid var(--primaire); outline-offset: -1px; border-color: transparent; }
+
+/* Choix côte à côte (type d'ambulance...) */
+.ecran .choix { display: flex; gap: 6px; }
+.ecran .choix button {
+  flex: 1; font-size: 13px; font-weight: 600; padding: 9px 4px; border-radius: 8px;
+  border: 1px solid var(--bordure-champ); background: #FFFFFF; color: var(--texte-secondaire);
+}
+.ecran .choix button.actif { font-weight: 700; padding: 8px 3px; border: 2px solid var(--primaire); background: var(--primaire-clair); color: var(--primaire-fonce); }
+/* Pastilles (tri...) */
+.ecran .pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+.ecran .pastilles button { font-size: 13px; padding: 8px 11px; border-radius: 999px; border: 1px solid var(--bordure-champ); background: #FFFFFF; color: var(--texte); }
+.ecran .pastilles button.actif { font-weight: 600; padding: 7px 10px; border: 2px solid var(--primaire); background: var(--primaire-clair); color: var(--primaire-fonce); }
+
+/* Badges de statut */
+.ecran .badge-ecran { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.ecran .badge-bleu { background: var(--primaire-clair); color: var(--primaire-fonce); }
+.ecran .badge-violet { background: var(--violet-fond); color: var(--violet-texte); }
+.ecran .badge-vert { background: var(--succes-fond); color: var(--succes-texte); }
+.ecran .badge-attention { background: var(--attention-fond); color: var(--attention-texte); }
+.ecran .badge-neutre { background: var(--fond-neutre); color: var(--texte-secondaire); }
+
+/* Messages */
+.ecran .message-erreur { padding: 8px 12px; border-radius: 10px; background: var(--urgence-fond); color: var(--urgence-texte); font-size: 13px; line-height: 1.4; }
+.ecran .message-info { padding: 8px 12px; border-radius: 10px; background: var(--succes-fond); color: var(--succes-texte); font-size: 13px; line-height: 1.4; }
+
+/* Barre blanche collée en bas, avec le bouton principal */
+.ecran .barre-bas { position: sticky; bottom: 0; padding: 12px 20px 16px; background: #FFFFFF; border-top: 1px solid var(--bordure); display: flex; flex-direction: column; gap: 8px; }
+.ecran .bouton-principal {
+  display: block; width: 100%; text-align: center; padding: 15px; border-radius: 10px; border: none;
+  background: var(--primaire); color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none;
+}
+.ecran .bouton-principal:hover { background: var(--primaire-fonce); color: #FFFFFF; }
+.ecran .bouton-principal:disabled { opacity: 0.6; cursor: default; background: var(--primaire); }
+.ecran .bouton-secondaire-ecran {
+  display: block; width: 100%; text-align: center; padding: 15px; border-radius: 10px;
+  border: 1px solid var(--bordure-champ); background: #FFFFFF; color: var(--texte); font-size: 16px; font-weight: 700; text-decoration: none;
+}
+.ecran .bouton-secondaire-ecran:hover { background: var(--fond-neutre); color: var(--texte); }
