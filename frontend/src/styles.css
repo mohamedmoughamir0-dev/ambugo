@@ -85,3 +85,22 @@ button.refuser { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
 .compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f1f1; }
 .actions { display: flex; gap: 8px; }
 .badge { font-size: 12px; background: #ecfdf3; color: var(--vert-fonce); padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+
+/* Page « Demander un ambulancier » */
+.page-haut { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
+.carte.tres-large { max-width: 1040px; }
+.titre-page { font-size: 20px; margin: 20px 0 0; }
+.grille-demande { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+@media (max-width: 860px) { .grille-demande { grid-template-columns: 1fr; } }
+.formulaire { display: flex; flex-direction: column; }
+.carte-trajet { height: 420px; border-radius: 10px; z-index: 0; }
+a.retour { color: var(--vert); font-weight: 600; text-decoration: none; font-size: 14px; align-self: center; }
+
+/* Liste « Mes demandes » */
+.demande { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f1f1; }
+.statut { font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-left: 8px; }
+.statut-EN_ATTENTE_OFFRES { background: #fff7ed; color: #9a3412; }
+.statut-CONFIRMEE { background: #eff6ff; color: #1d4ed8; }
+.statut-EN_COURS { background: #eef2ff; color: #4338ca; }
+.statut-TERMINEE { background: #ecfdf3; color: var(--vert-fonce); }
+.statut-ANNULEE { background: #f3f4f6; color: var(--gris); }

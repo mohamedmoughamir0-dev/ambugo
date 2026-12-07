@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
 import api, { messageErreur } from '../api.js'
 import ValidationComptes from '../components/ValidationComptes.jsx'
@@ -37,6 +38,9 @@ export default function Espace() {
           <>
             <p>Bonjour <b>{profil.prenom} {profil.nom}</b></p>
             <p className="sous-titre">{LIBELLES[profil.role]} · {profil.email}</p>
+            {profil.role === 'CLIENT' && (
+              <Link className="bouton-secondaire" to="/demander">Demander un ambulancier</Link>
+            )}
             {profil.role === 'ADMIN' && <ValidationComptes />}
           </>
         )}

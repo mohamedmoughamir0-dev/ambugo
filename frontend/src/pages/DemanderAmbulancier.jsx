@@ -1,0 +1,173 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from 'react-oidc-context'
+import api, { messageErreur } from '../api.js'
+import { rolesDuToken } from '../auth/oidcConfig.js'
+import Avertissement from '../components/Avertissement.jsx'
+import CarteTrajet from '../components/CarteTrajet.jsx'
+import MesDemandes, { TYPES } from '../components/MesDemandes.jsx'
+
+const VIDE = { adresseDepart: '', adresseDestination: '', dateSouhaitee: '', typeTransport: 'ASSIS' }
+
+/** Adresse lisible d'un point (OpenStreetMap / Nominatim). Chaîne vide si le service ne répond pas. */
+async function adresseDe({ lat, lng }) {
+  try {
+    const rep = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=fr`)
+    if (!rep.ok) return ''
+    const data = await rep.json()
+    // on garde les 3 premières parties : "12, Boulevard Zerktouni, Maârif"
+    return (data.display_name || '').split(',').slice(0, 3).map((p) => p.trim()).join(', ')
+  } catch {
+    return ''
+  }
+}
+
+/** Date et heure actuelles au format attendu par <input type="datetime-local">. */
+function maintenant() {
+  const d = new Date()
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 16)
+}
+
+export default function DemanderAmbulancier() {
+  const auth = useAuth()
+  const [form, setForm] = useState(VIDE)
+  const [depart, setDepart] = useState(null)
+  const [destination, setDestination] = useState(null)
+  const [pointActif, setPointActif] = useState('depart') // le prochain clic place ce point
+  const [erreur, setErreur] = useState('')
+  const [info, setInfo] = useState('')
+  const [envoi, setEnvoi] = useState(false)
+  const [rafraichir, setRafraichir] = useState(0)
+
+  const changer = (champ) => (e) => setForm((f) => ({ ...f, [champ]: e.target.value }))
+
+  async function clicCarte(point) {
+    if (pointActif === 'depart') {
+      setDepart(point)
+      setPointActif('destination')
+      const adresse = await adresseDe(point)
+      if (adresse) setForm((f) => ({ ...f, adresseDepart: adresse }))
+    } else {
+      setDestination(point)
+      const adresse = await adresseDe(point)
+      if (adresse) setForm((f) => ({ ...f, adresseDestination: adresse }))
+    }
+  }
+
+  async function envoyer(e) {
+    e.preventDefault()
+    setErreur('')
+    setInfo('')
+    if (!depart || !destination) {
+      setErreur('Placez le départ et la destination sur la carte')
+      return
+    }
+    setEnvoi(true)
+    try {
+      await api.post('/demandes', {
+        adresseDepart: form.adresseDepart,
+        latDepart: depart.lat,
+        lngDepart: depart.lng,
+        adresseDestination: form.adresseDestination,
+        latDestination: destination.lat,
+        lngDestination: destination.lng,
+        cliniqueId: null, // le choix d'une clinique viendra avec clinique-service
+        dateSouhaitee: form.dateSouhaitee,
+        typeTransport: form.typeTransport,
+      })
+      setInfo('Demande envoyée ! Les ambulanciers proches vont vous proposer leur prix.')
+      setForm(VIDE)
+      setDepart(null)
+      setDestination(null)
+      setPointActif('depart')
+      setRafraichir((n) => n + 1)
+    } catch (err) {
+      setErreur(messageErreur(err))
+    } finally {
+      setEnvoi(false)
+    }
+  }
+
+  const estClient = rolesDuToken(auth.user).includes('CLIENT')
+
+  return (
+    <div className="page-haut">
+      <div className="carte tres-large">
+        <div className="entete">
+          <h1 className="logo">AmbuGo</h1>
+          <div className="actions">
+            <Link className="retour" to="/espace">← Mon espace</Link>
+            <button className="petit" onClick={() => auth.signoutRedirect()}>Se déconnecter</button>
+          </div>
+        </div>
+
+        <Avertissement />
+
+        {!estClient ? (
+          <div className="erreur">Cette page est réservée aux clients.</div>
+        ) : (
+          <>
+            <h2 className="titre-page">Demander un ambulancier</h2>
+
+            <div className="grille-demande">
+              <form onSubmit={envoyer} className="formulaire">
+                <label>Point à placer sur la carte</label>
+                <div className="choix-role">
+                  <button type="button" className={pointActif === 'depart' ? 'actif' : ''}
+                          onClick={() => setPointActif('depart')}>
+                    Départ {depart ? '✓' : ''}
+                  </button>
+                  <button type="button" className={pointActif === 'destination' ? 'actif' : ''}
+                          onClick={() => setPointActif('destination')}>
+                    Destination {destination ? '✓' : ''}
+                  </button>
+                </div>
+
+                <label htmlFor="adresseDepart">Adresse de départ</label>
+                <input id="adresseDepart" value={form.adresseDepart} onChange={changer('adresseDepart')}
+                       placeholder="Cliquez sur la carte ou saisissez l'adresse" required />
+
+                <label htmlFor="adresseDestination">Adresse de destination</label>
+                <input id="adresseDestination" value={form.adresseDestination} onChange={changer('adresseDestination')}
+                       placeholder="Hôpital, clinique, domicile…" required />
+
+                <label htmlFor="dateSouhaitee">Date et heure souhaitées</label>
+                <input id="dateSouhaitee" type="datetime-local" min={maintenant()}
+                       value={form.dateSouhaitee} onChange={changer('dateSouhaitee')} required />
+
+                <label>Type de transport</label>
+                <div className="choix-role">
+                  {Object.entries(TYPES).map(([valeur, libelle]) => (
+                    <button key={valeur} type="button"
+                            className={form.typeTransport === valeur ? 'actif' : ''}
+                            onClick={() => setForm((f) => ({ ...f, typeTransport: valeur }))}>
+                      {libelle}
+                    </button>
+                  ))}
+                </div>
+
+                {erreur && <div className="erreur">{erreur}</div>}
+                {info && <div className="info">{info}</div>}
+
+                <button type="submit" disabled={envoi}>
+                  {envoi ? 'Envoi…' : 'Envoyer la demande'}
+                </button>
+              </form>
+
+              <div>
+                <p className="note">
+                  Cliquez sur la carte pour placer le <b>départ</b> (vert), puis la <b>destination</b> (rouge).
+                </p>
+                <CarteTrajet depart={depart} destination={destination} onClic={clicCarte} />
+              </div>
+            </div>
+
+            <MesDemandes rafraichir={rafraichir} />
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
