@@ -21,7 +21,7 @@ import java.util.Map;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ErreursSecurite erreurs) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -30,7 +30,12 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/actuator/health").permitAll()
                 .requestMatchers("/api/users/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
-            .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertisseur())));
+            // 401 et 403 au format {"message": "..."}, comme les autres erreurs
+            .exceptionHandling(ex -> ex.authenticationEntryPoint(erreurs).accessDeniedHandler(erreurs))
+            .oauth2ResourceServer(oauth -> oauth
+                .jwt(jwt -> jwt.jwtAuthenticationConverter(convertisseur()))
+                .authenticationEntryPoint(erreurs)
+                .accessDeniedHandler(erreurs));
         return http.build();
     }
 
