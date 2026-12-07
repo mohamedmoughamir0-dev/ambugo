@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
 import api, { messageErreur } from '../api.js'
+import { rolesDuToken } from '../auth/oidcConfig.js'
 import ValidationComptes from '../components/ValidationComptes.jsx'
 
 const LIBELLES = {
@@ -16,12 +17,17 @@ export default function Espace() {
   const auth = useAuth()
   const [profil, setProfil] = useState(null)
   const [erreur, setErreur] = useState('')
+  const estAmbulancier = rolesDuToken(auth.user).includes('AMBULANCIER')
 
   useEffect(() => {
+    if (estAmbulancier) return
     api.get('/users/me')
       .then(({ data }) => setProfil(data))
       .catch((err) => setErreur(messageErreur(err)))
-  }, [])
+  }, [estAmbulancier])
+
+  // L'ambulancier a son propre espace (écrans mobiles des maquettes)
+  if (estAmbulancier) return <Navigate to="/ambulancier" replace />
 
   return (
     <div className="page-centre">
