@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demander un transport</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5FD6}a:hover{color:#174AA8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #14171C; background: #F4F6F8; display: flex; flex-direction: column; overflow: hidden">
+<header style="background: #FFFFFF; color: #14171C; padding: 16px 20px 14px; border-bottom: 1px solid #E1E5EA; display: flex; gap: 12px; align-items: flex-start">
+<a href="CliAccueil.dc.html" aria-label="Retour" style="color: #14171C; text-decoration: none; font-size: 20px; line-height: 1">←</a><div><div style="font-size: 13px; color: #5B6472">Nouvelle demande</div><h1 style="margin: 2px 0 0; font-size: 20px; font-weight: 700">Demander un transport</h1></div>
+</header>
+<main style="flex: 1; padding: 14px 20px; display: flex; flex-direction: column; gap: 11px; overflow: hidden">
+<div role="note" style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 10px; background: #FDE8E8; color: #A11B1B; font-size: 13px; line-height: 1.4"><span style="font-weight: 700">!</span><span>Urgence vitale ? Cette plateforme ne la traite pas. Appelez le <strong>141</strong> (SAMU) ou le <strong>15</strong> (Protection civile).</span></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Type de transport</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="font: inherit; font-size: 13px; padding: 8px 11px; border-radius: 999px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #14171C">Urgence non vitale</button><button type="button" style="font: inherit; font-size: 13px; padding: 8px 11px; border-radius: 999px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #14171C">Consultation</button><button type="button" style="font: inherit; font-size: 13px; font-weight: 600; padding: 8px 11px; border-radius: 999px; border: 2px solid #1F5FD6; background: #E8EFFC; color: #174AA8">Transfert</button><button type="button" style="font: inherit; font-size: 13px; padding: 8px 11px; border-radius: 999px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #14171C">Retour à domicile</button></div></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Départ</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; font-size: 14px"><span>Domicile · Hay Hassani</span><span style="color: #1F5FD6; font-weight: 600; font-size: 13px">Ma position</span></div></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Destination</div><div style="display: flex; gap: 6px"><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 4px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #3A4250">Adresse</button><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 4px; border-radius: 8px; border: 2px solid #1F5FD6; background: #E8EFFC; color: #174AA8">Clinique partenaire</button></div>
+<a href="CliClinique.dc.html" style="margin-top: 6px; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; font-size: 14px; color: inherit; text-decoration: none"><span><strong>Clinique B</strong> · Maârif</span><span style="color: #1F5FD6; font-weight: 600; font-size: 13px">Changer</span></a></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Type d'ambulance</div><div style="display: flex; gap: 6px"><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 4px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #3A4250">Standard</button><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 4px; border-radius: 8px; border: 2px solid #1F5FD6; background: #E8EFFC; color: #174AA8">Médicalisée</button><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 4px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #3A4250">Réanimation</button></div></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Quand ?</div><div style="display: flex; gap: 6px"><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 4px; border-radius: 8px; border: 2px solid #1F5FD6; background: #E8EFFC; color: #174AA8">Maintenant</button><button type="button" style="flex: 1; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 4px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #3A4250">Programmer</button></div></div>
+<div><div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Patient</div><div style="display: flex; gap: 8px"><input aria-label="Nom du patient" type="text" placeholder="Nom du patient" style="flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA"><input aria-label="Téléphone" type="tel" placeholder="Téléphone" style="width: 120px; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA"></div>
+<textarea aria-label="Informations médicales" rows="2" placeholder="Informations utiles : mobilité, oxygène, traitement…" style="margin-top: 6px; width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA; resize: none"></textarea></div>
+</main>
+<div style="padding: 12px 20px 16px; background: #FFFFFF; border-top: 1px solid #E1E5EA; display: flex; flex-direction: column; gap: 8px"><a href="CliOffres.dc.html" style="display: block; text-align: center; padding: 15px; border-radius: 10px; background: #1F5FD6; color: #FFFFFF; border: none; font-size: 16px; font-weight: 700; text-decoration: none; font-family: inherit">Voir les offres</a></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

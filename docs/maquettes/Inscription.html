@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Inscription</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5FD6}a:hover{color:#174AA8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14171C; background: #F4F6F8; min-height: 900px; display: flex; flex-direction: column; align-items: center; padding: 40px 24px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="8" fill="#1F5FD6"></rect><path d="M15 9h6v6h6v6h-6v6h-6v-6H9v-6h6z" fill="#FFFFFF"></path></svg><div style="font-weight: 700; font-size: 18px">AmbuGo</div></div>
+<form style="width: 100%; max-width: 620px; background: #FFFFFF; border: 1px solid #E1E5EA; border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div><h1 style="margin: 0; font-size: 26px; font-weight: 700">Créer un compte</h1><div style="font-size: 15px; color: #5B6472; margin-top: 6px">Choisissez d'abord votre profil.</div></div>
+<fieldset style="border: none; margin: 0; padding: 0"><legend style="font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px">Je suis</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="{{clientCard}}">
+<input type="radio" name="profil" checked="{{isClient}}" onChange="{{pickClient}}" style="width: 18px; height: 18px; margin: 2px 0 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Un client</span><span style="font-size: 13px; color: #5B6472; line-height: 1.4">Patient ou proche : je réserve un transport</span></span>
+</label>
+<label style="{{societeCard}}">
+<input type="radio" name="profil" checked="{{isSociete}}" onChange="{{pickSociete}}" style="width: 18px; height: 18px; margin: 2px 0 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Une société d'ambulances</span><span style="font-size: 13px; color: #5B6472; line-height: 1.4">Je reçois des demandes et propose mes ambulances</span></span>
+</label>
+<label style="{{cliniqueCard}}">
+<input type="radio" name="profil" checked="{{isClinique}}" onChange="{{pickClinique}}" style="width: 18px; height: 18px; margin: 2px 0 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Une clinique</span><span style="font-size: 13px; color: #5B6472; line-height: 1.4">Je reçois des patients transportés</span></span>
+</label>
+</div></fieldset>
+<sc-if value="{{isClient}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="prenom" style="font-size: 14px; font-weight: 600">Prénom</label><input id="prenom" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="nom" style="font-size: 14px; font-weight: 600">Nom</label><input id="nom" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+</sc-if>
+<sc-if value="{{isSociete}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: #F4F6F8">
+<div style="font-size: 14px; font-weight: 700">Informations sur la société</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="rs" style="font-size: 14px; font-weight: 600">Raison sociale</label><input id="rs" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ice" style="font-size: 14px; font-weight: 600">ICE</label><input id="ice" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="adr" style="font-size: 14px; font-weight: 600">Adresse du siège</label><input id="adr" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="resp" style="font-size: 14px; font-weight: 600">Nom du responsable</label><input id="resp" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{isClinique}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: #F4F6F8">
+<div style="font-size: 14px; font-weight: 700">Informations sur la clinique</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="cn" style="font-size: 14px; font-weight: 600">Nom de la clinique</label><input id="cn" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="cice" style="font-size: 14px; font-weight: 600">ICE</label><input id="cice" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="cadr" style="font-size: 14px; font-weight: 600">Adresse</label><input id="cadr" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="cresp" style="font-size: 14px; font-weight: 600">Nom du responsable</label><input id="cresp" type="text" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="tel" style="font-size: 14px; font-weight: 600">Téléphone</label><input id="tel" type="tel" placeholder="06 00 00 00 00" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 14px; font-weight: 600">Adresse email</label><input id="email" type="email" placeholder="nom@exemple.ma" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="mdp" style="font-size: 14px; font-weight: 600">Mot de passe</label><input id="mdp" type="password" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="mdp2" style="font-size: 14px; font-weight: 600">Confirmation</label><input id="mdp2" type="password" style="font: inherit; font-size: 15px; padding: 12px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF"></div></div>
+<sc-if value="{{needsValidation}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13px; color: #7A5300; background: #FBF1D6; border-radius: 8px; padding: 10px 12px; line-height: 1.45">Votre compte sera actif après vérification de vos informations par l'administrateur de la plateforme.</div>
+</sc-if>
+<div style="display: flex; align-items: flex-start; gap: 8px"><input id="cgu" type="checkbox" style="width: 18px; height: 18px; margin: 2px 0 0"><label for="cgu" style="font-size: 14px; color: #3A4250; line-height: 1.45">J'accepte les conditions d'utilisation de la plateforme.</label></div>
+<a href="Connexion.dc.html" style="display: block; text-align: center; padding: 14px; border-radius: 8px; background: #1F5FD6; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none">{{submitLabel}}</a>
+<div style="font-size: 14px; color: #3A4250; text-align: center">Déjà inscrit ? <a href="Connexion.dc.html" style="font-weight: 600; text-decoration: none">Se connecter</a></div>
+</form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { profil: 'SOCIETE' };
+}
+renderVals() {
+var p = this.state.profil;
+var base = 'flex: 1 1 170px; display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 12px; cursor: pointer; ';
+var on = base + 'border: 2px solid #1F5FD6; background: #E8EFFC';
+var off = base + 'border: 1px solid #C9D1DA; background: #FFFFFF';
+return {
+isClient: p === 'CLIENT',
+isSociete: p === 'SOCIETE',
+isClinique: p === 'CLINIQUE',
+needsValidation: p !== 'CLIENT',
+clientCard: p === 'CLIENT' ? on : off,
+societeCard: p === 'SOCIETE' ? on : off,
+cliniqueCard: p === 'CLINIQUE' ? on : off,
+submitLabel: p === 'CLIENT' ? 'Créer mon compte' : 'Envoyer ma demande',
+pickClient: () => this.setState({ profil: 'CLIENT' }),
+pickSociete: () => this.setState({ profil: 'SOCIETE' }),
+pickClinique: () => this.setState({ profil: 'CLINIQUE' })
+};
+}
+}
+</script>
+</body>
+</html>

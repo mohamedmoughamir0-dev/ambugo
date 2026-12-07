@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes transports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5FD6}a:hover{color:#174AA8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #14171C; background: #F4F6F8; display: flex; flex-direction: column; overflow: hidden">
+<header style="background: #FFFFFF; color: #14171C; padding: 16px 20px 14px; border-bottom: 1px solid #E1E5EA; display: flex; gap: 12px; align-items: flex-start">
+<div><div style="font-size: 13px; color: #5B6472">3 transports</div><h1 style="margin: 2px 0 0; font-size: 20px; font-weight: 700">Mes transports</h1></div>
+</header>
+<main style="flex: 1; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<section aria-label="Noter le transport" style="background: #FFFFFF; border: 2px solid #B7791F; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 700">Comment s'est passé votre transport ?</div>
+<div style="font-size: 13px; color: #5B6472">Retour à domicile · 18 nov. · Société B</div>
+<div style="display: flex"><button aria-label="1 étoile" style="font: inherit; font-size: 28px; line-height: 1; padding: 0 2px; border: none; background: none; color: #B7791F">★</button><button aria-label="2 étoiles" style="font: inherit; font-size: 28px; line-height: 1; padding: 0 2px; border: none; background: none; color: #B7791F">★</button><button aria-label="3 étoiles" style="font: inherit; font-size: 28px; line-height: 1; padding: 0 2px; border: none; background: none; color: #B7791F">★</button><button aria-label="4 étoiles" style="font: inherit; font-size: 28px; line-height: 1; padding: 0 2px; border: none; background: none; color: #B7791F">★</button><button aria-label="5 étoiles" style="font: inherit; font-size: 28px; line-height: 1; padding: 0 2px; border: none; background: none; color: #C9D1DA">★</button></div>
+<textarea aria-label="Commentaire" rows="2" placeholder="Un commentaire (facultatif)" style="font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C9D1DA; resize: none"></textarea>
+<button style="font: inherit; padding: 11px; border-radius: 8px; border: none; background: #1F5FD6; color: #FFFFFF; font-size: 14px; font-weight: 700">Envoyer ma note</button></section>
+<a href="CliSuivi.dc.html" style="text-decoration: none; color: inherit"><section style="background: #FFFFFF; border: 1px solid #E1E5EA; border-radius: 12px; padding: 14px;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div><div style="font-size: 15px; font-weight: 600">Transfert vers Clinique B</div><div style="font-size: 13px; color: #5B6472; margin-top: 2px">Aujourd'hui · Société A</div></div><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #E8EFFC; color: #174AA8; white-space: nowrap">En cours</span></div></section></a>
+<section style="background: #FFFFFF; border: 1px solid #E1E5EA; border-radius: 12px; padding: 14px;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div><div style="font-size: 15px; font-weight: 600">Consultation programmée</div><div style="font-size: 13px; color: #5B6472; margin-top: 2px">25 nov. · 09:30 · Société C</div></div><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #EFEDFF; color: #4B3BA8; white-space: nowrap">Programmé</span></div></section>
+<section style="background: #FFFFFF; border: 1px solid #E1E5EA; border-radius: 12px; padding: 14px;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div><div style="font-size: 15px; font-weight: 600">Retour à domicile</div><div style="font-size: 13px; color: #5B6472; margin-top: 2px">18 nov. · Société B · [prix] MAD</div></div><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #E6F0EA; color: #22603F; white-space: nowrap">Terminé</span></div></section>
+</main>
+
+<nav aria-label="Navigation" style="display: flex; background: #FFFFFF; border-top: 1px solid #E1E5EA"><a href="CliAccueil.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 14px; color: #5B6472; font-size: 12px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"></path></svg>Accueil</a><a href="CliDemande.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 14px; color: #5B6472; font-size: 12px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"></circle><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Demander</a><a href="CliHistorique.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 14px; color: #174AA8; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Mes transports</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
