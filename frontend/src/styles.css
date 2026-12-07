@@ -1,0 +1,87 @@
+:root {
+  --vert: #0e8a3e;
+  --vert-fonce: #0b6b30;
+  --gris: #6b7280;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #111827;
+  background: #f3f6f4;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page-centre {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.carte {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+.carte.large { max-width: 640px; }
+
+.entete { display: flex; align-items: center; justify-content: space-between; }
+.logo { margin: 0; color: var(--vert); font-size: 28px; }
+.sous-titre { margin: 4px 0 20px; color: var(--gris); }
+
+label { font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+input:focus { outline: 2px solid var(--vert); border-color: transparent; }
+
+.ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ligne > div { display: flex; flex-direction: column; }
+
+button, .bouton-secondaire {
+  margin-top: 16px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: var(--vert);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+button:hover { background: var(--vert-fonce); }
+button:disabled { opacity: 0.6; cursor: default; }
+.bouton-secondaire { background: #fff; color: var(--vert); border: 1px solid var(--vert); }
+button.petit { margin: 0; padding: 7px 12px; font-size: 14px; }
+button.refuser { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
+
+.choix-role { display: flex; gap: 6px; background: #eef2ef; padding: 4px; border-radius: 10px; }
+.choix-role button { flex: 1; margin: 0; background: transparent; color: #374151; font-weight: 500; }
+.choix-role button.actif { background: #fff; color: var(--vert); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+
+.erreur, .info, .avertissement { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.erreur { background: #fef2f2; color: #b91c1c; }
+.info { background: #ecfdf3; color: var(--vert-fonce); }
+.avertissement { background: #fff7ed; color: #9a3412; margin-top: 20px; }
+
+.note { font-size: 13px; color: var(--gris); margin: 4px 0 0; }
+.lien { text-align: center; font-size: 14px; color: var(--gris); margin: 16px 0 0; }
+.lien a { color: var(--vert); font-weight: 600; }
+
+.validation { margin-top: 24px; border-top: 1px solid #e5e7eb; padding-top: 16px; }
+.validation h2 { font-size: 18px; margin: 0 0 8px; }
+.compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f1f1; }
+.actions { display: flex; gap: 8px; }
+.badge { font-size: 12px; background: #ecfdf3; color: var(--vert-fonce); padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
