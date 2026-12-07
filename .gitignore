@@ -5,3 +5,6 @@ dist/
 *.iml
 .vscode/
 .env
+*.local
+frontend/.vite/
+docker-compose.override.yml
