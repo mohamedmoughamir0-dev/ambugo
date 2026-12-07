@@ -1,6 +1,8 @@
 import { WebStorageStateStore } from 'oidc-client-ts'
 
-export const KEYCLOAK_URL = 'http://localhost:8080/realms/ambugo'
+// VITE_KEYCLOAK_URL se met dans frontend/.env.local (non commité) pour utiliser le serveur partagé
+const KEYCLOAK_BASE = import.meta.env.VITE_KEYCLOAK_URL || 'http://localhost:8080'
+export const KEYCLOAK_URL = `${KEYCLOAK_BASE}/realms/ambugo`
 export const CLIENT_ID = 'ambugo-frontend'
 
 export const oidcConfig = {

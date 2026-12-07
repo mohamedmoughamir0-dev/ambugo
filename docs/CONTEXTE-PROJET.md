@@ -128,8 +128,13 @@ de user-service.
 **Testé :** inscription client (actif), inscription ambulancier (en attente, connexion refusée par
 Keycloak), validation par l'admin (connexion acceptée ensuite).
 
-**Pas encore fait :** tout le parcours métier (demandes, offres, réservations, missions, cliniques),
-les événements Kafka, la carte.
+**Fait par Adam (PR #2 et #3) :** demande-service (création, liste, consultation, annulation,
+événement Kafka `demande.creee`) et la page « Demander un ambulancier » avec carte OpenStreetMap.
+
+**Serveur partagé Azure (Mohamed) :** PostgreSQL et Keycloak tournent sur une machine Azure, pour que
+les deux binômes voient les mêmes comptes et les mêmes données (voir section 10, « Serveur partagé »).
+
+**Pas encore fait :** offres, réservations, missions, cliniques.
 
 ---
 
@@ -260,9 +265,46 @@ Le détail est dans `CLAUDE.md` et `README.md`. En résumé :
   erreur 503, le temps de l'enregistrement dans Eureka).
 - La table `utilisateur` est créée par Flyway au premier démarrage de user-service.
 
+### Serveur partagé (Azure)
+
+- Machine `ambugo-serveur` (Ubuntu 24.04, France Central), IP publique **20.199.40.104**.
+  Elle s'éteint automatiquement à 23h ; Mohamed la rallume depuis le portail Azure si besoin.
+- Y tournent : PostgreSQL (port **5433**), Keycloak (port **8080**) et Kafka (port **9092**).
+  Les microservices et le frontend restent sur chaque PC.
+- Les ports ne sont ouverts que pour les IP de Mohamed et d'Adam (règle Azure
+  `autoriser-ambugo-dev`). Nouvelle IP (autre Wi-Fi) : l'envoyer à Mohamed, il l'ajoute.
+- Les mots de passe sont dans `~/ambugo/.env` sur le serveur. **Jamais dans Git ni dans le chat.**
+  Mohamed les donne à Adam en privé.
+- **Utiliser le serveur au lieu de Docker local :**
+  - IntelliJ, dans la configuration de lancement de chaque service métier (user, demande, ...),
+    champ *Environment variables* :
+    `KEYCLOAK_URL=http://20.199.40.104:8080;DB_HOST=20.199.40.104;DB_PASSWORD=<mot de passe>;KAFKA_SERVERS=20.199.40.104:9092`
+  - Frontend : créer `frontend/.env.local` avec `VITE_KEYCLOAK_URL=http://20.199.40.104:8080`,
+    puis relancer `npm run dev`.
+  - Sans ces variables, tout reste en local comme avant (Docker sur le PC).
+- Console Keycloak du serveur : http://20.199.40.104:8080, utilisateur `admin` + mot de passe du `.env`.
+- Lire les événements Kafka depuis le serveur (SSH) : utiliser le port interne **19092**, par ex.
+  `docker exec ambugo-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:19092 --topic demande.creee --from-beginning`
+  (le port 9092 annonce l'IP publique, réservée aux PC). Le `docker-compose.override.yml` du serveur
+  n'est pas dans Git : il contient les mots de passe (via `.env`), le redémarrage auto et les ports Kafka.
+
 ---
 
-## 11. Façon de travailler (Git)
+## 11. Suivi des tâches : Jira
+
+Toutes les tâches sont dans Jira : **https://mohamedmoughamir04.atlassian.net**, projet **AmbuGo
+(clé AMB)**, tableau Scrum, sprints de 2 semaines.
+- Epics : AMB-1 Socle (terminé), AMB-3 Authentification (terminé), AMB-4 Demandes (Adam),
+  AMB-2 Ambulances (Mohamed), AMB-8 Offres et réservations (Mohamed), AMB-6 Cliniques (Adam),
+  AMB-5 Interfaces, AMB-7 Rapport, AMB-9 Bonus DevOps.
+- Les tickets d'Adam portent le label `adam`, ceux de Mohamed le label `mohamed`.
+- **Convention :** la branche Git reprend la clé du ticket (`feature/AMB-21-demande-service`), et le
+  message de commit aussi (`AMB-19 : création d'une demande`). Le ticket passe « En cours » quand on
+  commence, « Revue en cours » quand la Pull Request est ouverte, « Terminé » après la fusion.
+
+---
+
+## 12. Façon de travailler (Git)
 
 - On ne travaille **jamais** directement sur `main` ni sur `develop`.
 - Avant chaque nouvelle tâche :
@@ -280,10 +322,11 @@ Le détail est dans `CLAUDE.md` et `README.md`. En résumé :
 
 ---
 
-## 12. Prompt de départ pour Claude (Adam)
+## 13. Prompt de départ pour Claude (Adam)
 
-> Lis `docs/CONTEXTE-PROJET.md` et `CLAUDE.md`. Je suis Adam. Je commence la tâche **A1
-> (demande-service)** sur la branche `feature/demande-service`. Suis la recette de la section 9,
+> Lis `docs/CONTEXTE-PROJET.md` et `CLAUDE.md`. Je suis Adam. Je commence l'epic Jira **AMB-4
+> (demande-service)**, ticket par ticket : AMB-21, puis AMB-19, AMB-20, AMB-23 et AMB-26, sur la
+> branche `feature/AMB-21-demande-service`. Suis la recette de la section 9,
 > les conventions de `CLAUDE.md` et le contrat Kafka `demande.creee` de la section 8.
 > Avance étape par étape, explique-moi en français ce que tu fais, et ne change pas l'architecture
 > ni les contrats sans me demander. À la fin, donne-moi comment tester (Swagger et interface).
