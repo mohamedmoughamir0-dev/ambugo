@@ -4,7 +4,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import ma.emsi.ambugo.ambulance.dto.AmbulanceDto;
+import ma.emsi.ambugo.ambulance.dto.DisponibiliteRequest;
 import ma.emsi.ambugo.ambulance.dto.EnregistrementAmbulanceRequest;
+import ma.emsi.ambugo.ambulance.dto.PositionRequest;
 import ma.emsi.ambugo.ambulance.service.AmbulanceService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -36,5 +38,17 @@ public class AmbulanceController {
     @Operation(summary = "Mon ambulance (404 si aucune)")
     public AmbulanceDto monAmbulance(JwtAuthenticationToken auth) {
         return service.monAmbulance(auth.getName());
+    }
+
+    @PutMapping("/moi/disponibilite")
+    @Operation(summary = "Me déclarer disponible ou indisponible")
+    public AmbulanceDto disponibilite(@Valid @RequestBody DisponibiliteRequest req, JwtAuthenticationToken auth) {
+        return service.changerDisponibilite(req.disponible(), auth.getName());
+    }
+
+    @PutMapping("/moi/position")
+    @Operation(summary = "Envoyer ma position actuelle (toutes les 30 s quand je suis disponible)")
+    public AmbulanceDto position(@Valid @RequestBody PositionRequest req, JwtAuthenticationToken auth) {
+        return service.mettreAJourPosition(req, auth.getName());
     }
 }
