@@ -3,6 +3,7 @@ package ma.emsi.ambugo.reservation.web;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import ma.emsi.ambugo.reservation.dto.OffreClientDto;
 import ma.emsi.ambugo.reservation.dto.OffreDto;
 import ma.emsi.ambugo.reservation.dto.PropositionOffreRequest;
 import ma.emsi.ambugo.reservation.service.OffreService;
@@ -39,6 +40,15 @@ public class OffreController {
     @Operation(summary = "Mes offres envoyées")
     public List<OffreDto> mesOffres(JwtAuthenticationToken auth) {
         return service.mesOffres(auth.getName());
+    }
+
+    @GetMapping("/demande/{demandeId}")
+    @PreAuthorize("hasRole('CLIENT')")
+    @Operation(summary = "Comparer les offres reçues pour ma demande (tri : prix, note ou distance)")
+    public List<OffreClientDto> offresDeMaDemande(@PathVariable Long demandeId,
+                                                  @RequestParam(defaultValue = "prix") String tri,
+                                                  JwtAuthenticationToken auth) {
+        return service.offresPourClient(demandeId, auth.getName(), tri);
     }
 
     /** "Youssef Benali" devient "Youssef B." (comme sur les maquettes). */
